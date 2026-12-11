@@ -1,0 +1,60 @@
+{
+  "plates": [
+    {
+      "image": "/img/food/f01.webp",
+      "caption": "Pizza with arugula"
+    },
+    {
+      "image": "/img/food/f02.webp",
+      "caption": "Burrata with blistered tomatoes"
+    },
+    {
+      "image": "/img/food/f03.webp",
+      "caption": "Chocolate cake with salted caramel"
+    },
+    {
+      "image": "/img/food/f04.webp",
+      "caption": "Crisp prawns"
+    },
+    {
+      "image": "/img/food/f05.webp",
+      "caption": "Tea, poured at the table"
+    },
+    {
+      "image": "/img/food/f06.webp",
+      "caption": "Paccheri with burrata"
+    },
+    {
+      "image": "/img/food/f07.webp",
+      "caption": "Tres leches with dried orange"
+    },
+    {
+      "image": "/img/food/f08.webp",
+      "caption": "Lamb on a leaf"
+    },
+    {
+      "image": "/img/food/f09.webp",
+      "caption": "Savoury danish with arugula"
+    },
+    {
+      "image": "/img/food/f10.webp",
+      "caption": "Rose petals and pistachio"
+    },
+    {
+      "image": "/img/food/f11.webp",
+      "caption": "Toasted sandwich and greens"
+    },
+    {
+      "image": "/img/food/f12.webp",
+      "caption": "Pizza with red onion"
+    },
+    {
+      "image": "/img/food/f13.webp",
+      "caption": "Orange cake"
+    },
+    {
+      "image": "/img/food/f14.webp",
+      "caption": "A table for four"
+    }
+  ]
+}

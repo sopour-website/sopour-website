@@ -1,0 +1,132 @@
+# So[Pour] admin (Sveltia CMS). Every save is committed to GitHub and Netlify rebuilds the site in about a minute.
+backend:
+  name: github
+  repo: OWNER/sopour-website      # set when the GitHub repository is created
+  branch: main
+  commit_messages:
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Remove {{collection}}: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Remove {{path}}"
+
+app_title: So[Pour] admin
+site_url: https://sopour.in
+display_url: https://sopour.in
+logo:
+  src: /img/icon-192.png
+
+media_folder: static/img/uploads
+public_folder: /img/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400          # 25 MB before it is shrunk
+      slugify_filename: true
+      transformations:
+        raster_image:                   # phone photos become light WebP files automatically
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: read
+    label: The Read
+    label_singular: Note
+    description: Short notes by Yasir. Each note gets its own page, appears on The Read and on the homepage card.
+    folder: content/read
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    preview_path: "the-read/{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 90, hint: "Wrap a word in *stars* to make it the gold italic accent, e.g. The first cup of the *morning*" }
+      - { name: date, label: Date, widget: datetime, type: date, format: "YYYY-MM-DD" }
+      - { name: author, label: Author, widget: string, default: Yasir }
+      - { name: summary, label: Short summary, widget: text, maxlength: 200, hint: "One or two sentences. Shown on the cards and in Google results." }
+      - { name: cover, label: Cover photo, widget: image, required: false, hint: "Landscape works best. Phone photos are resized automatically." }
+      - { name: cover_alt, label: Describe the cover photo, widget: string, required: false, hint: "For screen readers and Google, e.g. Steam rising from a cup by the window" }
+      - { name: draft, label: Keep as draft (hidden from the site), widget: boolean, default: false, required: false }
+      - { name: body, label: Note, widget: richtext, linked_images: false, captioned_images: false, hint: "300 to 400 words. Use a quote for one line worth stopping for." }
+
+  - name: site
+    label: Site content
+    description: Our Story, the Gallery, common questions, and contact details.
+    files:
+      - name: story
+        label: Our Story
+        file: content/journey.json
+        fields:
+          - { name: title, label: Page title, widget: string, hint: "Use *stars* for the gold italic accent." }
+          - { name: intro, label: Introduction, widget: text }
+          - name: chapters
+            label: Chapters
+            label_singular: Chapter
+            widget: list
+            summary: "{{marker}} · {{title}}"
+            hint: Drag to reorder. Chapter numbers update automatically.
+            fields:
+              - { name: marker, label: Year or marker, widget: string, hint: "Shown large beside the chapter, e.g. 1947. Use *stars* for gold." }
+              - { name: place, label: Place, widget: string, hint: "e.g. Sopore or Srinagar" }
+              - { name: title, label: Chapter title, widget: string, hint: "Use *stars* for the gold italic accent." }
+              - { name: text, label: Text, widget: text, hint: "Leave a blank line between paragraphs." }
+              - { name: image, label: Photo, widget: image, required: false }
+              - { name: alt, label: Describe the photo, widget: string, required: false }
+              - { name: old_photo, label: Show the photo in old sepia tone, widget: boolean, default: false, required: false }
+              - { name: note, label: Placeholder note, widget: string, required: false, hint: "The dashed reminder box. Clear it once the real text is in." }
+          - { name: next_title, label: Closing card title, widget: string }
+          - { name: next_text, label: Closing card text, widget: text }
+          - { name: closing, label: Closing line, widget: string }
+
+      - name: gallery
+        label: Gallery
+        file: content/gallery.json
+        fields:
+          - name: plates
+            label: Plates
+            label_singular: Plate
+            widget: list
+            min: 14
+            max: 14
+            summary: "{{caption}}"
+            hint: "Exactly 14 plates. The first one fills the screen and opens the Gallery. Drag to reorder. Portrait photos work best."
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Dish name, widget: string, maxlength: 60 }
+
+      - name: faq
+        label: Good to know (questions)
+        file: content/faq.json
+        fields:
+          - name: questions
+            label: Questions
+            label_singular: Question
+            widget: list
+            summary: "{{q}}"
+            hint: "Shown on the homepage and read by Google and AI assistants. Keep answers short and factual."
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+
+      - name: settings
+        label: Contact and tracking
+        file: content/settings.json
+        fields:
+          - { name: phone, label: Phone for calls, widget: string, pattern: ['^\+91 [0-9]{5} [0-9]{5}$', 'Format: +91 91039 74744'] }
+          - { name: whatsapp, label: WhatsApp number, widget: string, pattern: ['^\+91 [0-9]{5} [0-9]{5}$', 'Format: +91 93208 31772'] }
+          - { name: email, label: Email, widget: string }
+          - { name: instagram, label: Instagram handle, widget: string, hint: "Without the @, e.g. sopour.in" }
+          - { name: ga4_measurement_id, label: Google Analytics 4 ID, widget: string, required: false, hint: "Starts with G-. Leave empty to keep analytics off." }
+          - { name: meta_pixel_id, label: Meta Pixel ID, widget: string, required: false, hint: "Numbers only. Leave empty to keep it off." }
+          - { name: google_site_verification, label: Google Search Console code, widget: string, required: false, hint: "Only if verifying with the HTML tag method." }
+          - { name: bing_site_verification, label: Bing Webmaster code, widget: string, required: false }

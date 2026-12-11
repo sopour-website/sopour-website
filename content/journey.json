@@ -1,0 +1,53 @@
+{
+  "title": "A light that began *in Sopore.*",
+  "intro": "Long before So[Pour], there was NewLight. This is how a name from Sopore found its way to Srinagar, one chapter at a time.",
+  "chapters": [
+    {
+      "marker": "1947",
+      "place": "Sopore",
+      "old_photo": true,
+      "image": "/img/journey/sopore-street.webp",
+      "alt": "A tonga on a Sopore road",
+      "kicker": "Chapter 01 · Sopore",
+      "title": "It begins with *a light.*",
+      "text": "NewLight begins in Sopore, the apple town of north Kashmir, in 1947.",
+      "note": "Yasir’s words: how and why NewLight began"
+    },
+    {
+      "marker": "Years",
+      "place": "Sopore",
+      "old_photo": true,
+      "image": "/img/journey/newlight-hotel.webp",
+      "alt": "New Light Hotel and Restaurant on a Sopore street, from a 1971 record of the town",
+      "kicker": "Chapter 02 · Sopore",
+      "title": "Growing through *generations.*",
+      "text": "New Light Hotel & Restaurant, bakers and confectioners, on a busy Sopore street, as it appeared in a 1971 record of the town.",
+      "note": "Yasir’s words: the people, places and moments that shaped NewLight"
+    },
+    {
+      "marker": "2026",
+      "place": "Srinagar",
+      "old_photo": false,
+      "image": "/img/journey/building.webp",
+      "alt": "The So[Pour] building under scaffolding",
+      "kicker": "Chapter 03 · Srinagar",
+      "title": "A new address. *The same care.*",
+      "text": "Four floors at Al Farooq Chowk, built around bread, coffee and a slower table.",
+      "note": "Yasir’s words: why Srinagar, and why now"
+    },
+    {
+      "marker": "Nov *3*",
+      "place": "Srinagar · 2026",
+      "old_photo": false,
+      "image": "/img/journey/opening.webp",
+      "alt": "The So[Pour] by NewLight sign lit at night",
+      "kicker": "Chapter 04 · Srinagar",
+      "title": "So[Pour] *opens.*",
+      "text": "So[Pour] by NewLight opens its doors to Srinagar: a traditional bakery and espresso bar at street level, casual dining upstairs.",
+      "note": ""
+    }
+  ],
+  "next_title": "Kept between *the brackets.*",
+  "next_text": "Srinagar first. The space between the brackets is held for what comes next.",
+  "closing": "The next chapter has a table. *Come and sit at it.*"
+}
