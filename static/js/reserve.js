@@ -85,8 +85,11 @@
     const di = dayIndex();
     $('r-date-v').value = fmt(days[di], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('r-time-v').value = slotLabel(+slot.value);
-    await SP.netlifyPost(form);
-    SP.track('reservation_request', { guests: +guests.value, value: 1, currency: 'INR' });
+    const btn = document.querySelector('button[form="res-form"]');
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending...'; }
+    const sent = await SP.netlifyPost(form);
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+    if (sent) SP.track('reservation_request', { guests: +guests.value, value: 1, currency: 'INR' });
 
     const occ = form.querySelector('input[name=occasion]:checked').value;
     const lines = [
@@ -104,10 +107,24 @@
     if ($('r-anniv').value) lines.push(`Anniversary: ${$('r-anniv').value}`);
     if ($('r-note').value.trim()) lines.push(`Note: ${$('r-note').value.trim()}`);
     $('r-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
-    $('r-done-text').textContent = `${$('r-date-v').value}, ${$('r-time-v').value}, ${guests.value} ${+guests.value === 1 ? 'guest' : 'guests'}. Send it to us on WhatsApp and we'll confirm shortly.`;
+    const when = `${$('r-date-v').value}, ${$('r-time-v').value}, ${guests.value} ${+guests.value === 1 ? 'guest' : 'guests'}.`;
+    if (sent) {
+      $('r-done-lbl').textContent = 'Request received';
+      $('r-done-h').innerHTML = 'We have your <em>request.</em>';
+      $('r-done-text').textContent = `${when} We will confirm your table shortly on WhatsApp or by phone.`;
+      $('r-home').style.display = ''; $('r-wa').textContent = 'Also send on WhatsApp'; $('r-wa').classList.remove('solid');
+      $('r-done-small').hidden = false;
+    } else {
+      // the request did not reach us: WhatsApp becomes the way to send it
+      $('r-done-lbl').textContent = 'Not sent yet';
+      $('r-done-h').innerHTML = 'Please send it on <em>WhatsApp.</em>';
+      $('r-done-text').textContent = `${when} Our form could not be reached just now, so your request has not been sent. Tap below to send it to us on WhatsApp.`;
+      $('r-home').style.display = 'none'; $('r-wa').textContent = 'Send on WhatsApp'; $('r-wa').classList.add('solid');
+      $('r-done-small').hidden = true;
+    }
     $('r-sum').style.display = 'none';
     $('r-done').classList.add('show');
     $('r-done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('r-done').focus({ preventScroll: true });
   });
-  $('r-edit').addEventListener('click', () => { $('r-done').classList.remove('show'); $('r-sum').style.display = ''; });
 }

@@ -112,15 +112,15 @@ reserve = head(R, 'Reserve a table | So[Pour] Srinagar', RD, path='reserve/', sc
           <p class="small">A request, not a booking yet. We confirm every table personally on WhatsApp. Prefer to call? <a href="tel:+919103974744">+91 91039 74744</a></p>
           <p class="consent-note">By sending a request you agree that we may contact you about it on WhatsApp, by phone or by email. <a href="../privacy/index.html">Privacy note</a></p>
         </div>
-        <div class="done-card" id="r-done" aria-live="polite">
-          <span class="lbl">Almost there</span>
-          <h2 class="h2" style="font-size:clamp(2rem,3.4vw,3rem)">One last step.</h2>
-          <p id="r-done-text">Send your request to us on WhatsApp and we'll confirm it shortly.</p>
+        <div class="done-card" id="r-done" aria-live="polite" tabindex="-1">
+          <span class="lbl" id="r-done-lbl">Request received</span>
+          <h2 class="h2" id="r-done-h" style="font-size:clamp(2rem,3.4vw,3rem)">We have your <em>request.</em></h2>
+          <p id="r-done-text">We will confirm your table shortly on WhatsApp or by phone.</p>
           <div class="btns">
-            <a class="btn solid" id="r-wa" href="https://wa.me/919320831772">Send on WhatsApp</a>
-            <button class="btn" type="button" id="r-edit">Edit request</button>
+            <a class="btn solid" id="r-home" href="../index.html">Back to the site</a>
+            <a class="btn" id="r-wa" href="https://wa.me/919320831772" target="_blank" rel="noopener">Also send on WhatsApp</a>
           </div>
-          <p class="small" style="margin-top:18px">Or call <a href="tel:+919103974744">+91 91039 74744</a></p>
+          <p class="small" id="r-done-small" style="margin-top:18px">Sending it on WhatsApp is optional, but usually gets the quickest reply. Need to change something? Message us there or call <a href="tel:+919103974744">+91 91039 74744</a>.</p>
         </div>
         <div class="side-pic media"><img src="../img/day-dining.webp" alt="The dining room by day" loading="lazy"></div>
       </aside>
