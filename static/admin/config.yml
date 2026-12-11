@@ -1,7 +1,7 @@
 # So[Pour] admin (Sveltia CMS). Every save is committed to GitHub and Netlify rebuilds the site in about a minute.
 backend:
   name: github
-  repo: OWNER/sopour-website      # set when the GitHub repository is created
+  repo: sopour-website/sopour-website
   branch: main
   commit_messages:
     create: "Add {{collection}}: {{slug}}"
