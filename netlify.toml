@@ -1,13 +1,9 @@
 # So[Pour] by NewLight. Netlify rebuilds the site from content/ on every save in the admin page.
+# The www / non-www redirect is handled by Netlify's primary domain setting (Domain management),
+# so it is not forced here.
 [build]
   command = "pip install -r requirements.txt && python3 build/build.py"
   publish = "dist"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
-
-[[redirects]]
-  from = "https://www.sopour.in/*"
-  to = "https://sopour.in/:splat"
-  status = 301
-  force = true
