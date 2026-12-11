@@ -114,8 +114,8 @@ def foot(root, home=False):
     </div>
     <div>
       <span class="k">Talk to us</span>
-      <a href="tel:+919103974744">Call +91 91039 74744</a>
-      <a href="https://wa.me/919320831772">WhatsApp +91 93208 31772</a>
+      <a href="tel:+919103974744">+91 91039 74744</a>
+      <a href="https://wa.me/919320831772">WhatsApp us</a>
       <a href="mailto:socials@sopour.in">socials@sopour.in</a>
       <a href="https://instagram.com/sopour.in">Instagram @sopour.in</a>
     </div>
