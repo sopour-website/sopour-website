@@ -105,13 +105,36 @@
     ScrollTrigger.create({ trigger: el, start: 'bottom 50%', onEnter: () => last.style.color = 'var(--hi)', onLeaveBack: () => last.style.color = '' });
   }
 
-  /* ---------- then & now: a slow drift on both pictures as they pass ---------- */
+  /* ---------- then & now: the two pictures open like a book in 3D, then tilt to the pointer ---------- */
   function btb() {
     const box = document.getElementById('btb');
-    if (!box || !motion || typeof gsap === 'undefined') return;
-    box.querySelectorAll('.tn-p img').forEach((img, i) => {
-      gsap.fromTo(img, { scale: 1.08, yPercent: -2 }, { scale: 1.0, yPercent: 2, ease: 'none',
-        scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!box) return;
+    const figs = [...box.querySelectorAll('.tn-p')];
+    if (!motion || typeof gsap === 'undefined') { figs.forEach(f => f.style.opacity = 1); return; }
+    const mob = matchMedia('(max-width: 600px)').matches;
+    const ang = mob ? 34 : 42;
+    // scroll: angled inward, set back and dim; swing open and settle flat by the time the pair reaches mid-screen
+    const tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 95%', end: 'center 55%', scrub: 0.8 } });
+    tl.fromTo(figs[0], { rotateY: ang, rotateX: 10, z: -260, x: '18%', opacity: 0.25, transformOrigin: '100% 50%' },
+                       { rotateY: 0, rotateX: 0, z: 0, x: '0%', opacity: 1, ease: 'power2.out' }, 0)
+      .fromTo(figs[1], { rotateY: -ang, rotateX: 10, z: -260, x: '-18%', opacity: 0.25, transformOrigin: '0% 50%' },
+                       { rotateY: 0, rotateX: 0, z: 0, x: '0%', opacity: 1, ease: 'power2.out' }, 0.06);
+    // leaving: a gentle lean back, so the pair has depth on the way out too
+    gsap.fromTo(figs, { rotateX: 0 }, { rotateX: -7, ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: box, start: 'center 40%', end: 'bottom top', scrub: true } });
+    // the photos drift inside their frames
+    box.querySelectorAll('.tn-p img').forEach(img => gsap.fromTo(img, { scale: 1.08, yPercent: -2 }, { scale: 1.0, yPercent: 2, ease: 'none',
+      scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    // pointer: each card tilts toward the cursor, the year floats forward, a soft light follows
+    if (!matchMedia('(pointer: fine)').matches) return;
+    box.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.classList.add('on');
+        card.style.transform = `rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 11}deg) translateZ(30px)`;
+        card.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', () => { card.classList.remove('on'); card.style.transform = ''; });
     });
   }
 
