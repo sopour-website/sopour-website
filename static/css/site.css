@@ -649,3 +649,4 @@ body.inner .nav:not(.solid) .btn.solid:hover{background:var(--ink);color:var(--b
 .btb.tn2 .yr{font-size:clamp(2.2rem,4.4vw,4.4rem)}
 @media(max-width:960px){.btb-split{grid-template-columns:1fr;gap:28px}.btb.tn2{justify-self:center;max-width:560px}}
 @media(max-width:860px){.btb.tn2 .cap{display:block}}
+.btb.tn2 .yr{text-shadow:0 2px 22px rgba(30,20,14,.55),0 0 2px rgba(30,20,14,.35)}

@@ -123,6 +123,10 @@
       requestAnimationFrame(loop);
     })(t0);
     new IntersectionObserver(en => { active = en[0].isIntersecting; }, { rootMargin: '100px 0px' }).observe(box);
+    // today's photo follows the site's Day / Night switch
+    const syncNow = () => { const want = document.documentElement.getAttribute('data-mode') === 'night' ? b.dataset.night : b.dataset.day; if (want && b.getAttribute('src') !== want) b.src = want; };
+    syncNow(); SP.onMode(syncNow);
+    [b.dataset.day, b.dataset.night].forEach(u => { const i = new Image(); i.decoding = 'async'; setTimeout(() => i.src = u, 2500); });
     // both photos move together (so the buildings stay lined up): a slow push as the section passes
     if (motion) gsap.fromTo(pics, { scale: 1.1 }, { scale: 1.0, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
