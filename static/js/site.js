@@ -182,7 +182,7 @@ window.SP = (function () {
       entries.forEach(en => {
         const v = en.target;
         if (en.isIntersecting) {
-          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          if (!v.src && v.dataset.src) v.src = (root.getAttribute('data-mode') === 'night' && v.dataset.night) ? v.dataset.night : v.dataset.src;
           if (!reduce) v.play().catch(() => {});
         } else v.pause();
       });

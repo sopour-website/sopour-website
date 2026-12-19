@@ -7,10 +7,10 @@ from partials import BR_L, BR_R, head, nav, foot, scripts, logo
 def build_home(write, notes=None):
     R = ''
     floors = [
-      dict(l='G', k='Ground floor', name='Traditional Bakery', sign='Traditional Bakery', t='Breads and bakes at the counter, to stay with or to carry home.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-bakery', alt='The bakery counter on the ground floor', cta=('Plan a visit', '#visit')),
-      dict(l='G', k='Ground floor', name='Espresso Bar', sign='Espresso Bar', t='Pulled slowly, poured with patience. The first cup of the day starts here.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-espresso', alt='Espresso pouring into a So[Pour] cup', cta=('Plan a visit', '#visit')),
-      dict(l='1', k='First floor', name='Casual Dining', sign='Casual Dining', t='Long lunches and easy evenings, under the mountains on the wall.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-dining', alt='The first floor dining room', cta=('Reserve a table', 'reserve/index.html')),
-      dict(l='3', k='Third floor', name='Food and Art Gallery', sign='Food &amp; Art Gallery', t='Plates and walls, in conversation. A floor for food that is also art.', chip='Opening soon', soon=True, media='img', src='img/floor-gallery.webp', alt='The roots mural at So[Pour]', cta=('See the plates', '#gallery')),
+      dict(l='G', k='Ground floor', name='Traditional Bakery', sign='Traditional Bakery', t='Breads and bakes at the counter, to stay with or to carry home.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-bakery', night='media/floor-bakery-night', alt='The Daily Loaf bakery island on the ground floor', cta=('Plan a visit', '#visit')),
+      dict(l='G', k='Ground floor', name='Espresso Bar', sign='Espresso Bar', t='Pulled slowly, poured with patience. The first cup of the day starts here.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-espresso', night='media/floor-espresso-night', alt='The espresso bar on the ground floor', cta=('Plan a visit', '#visit')),
+      dict(l='1', k='First floor', name='Casual Dining', sign='Casual Dining', t='Long lunches and easy evenings, under the mountains on the wall.', chip='Open every day, 9 am to 11 pm', soon=False, media='video', src='media/floor-dining', night='media/floor-dining-night', alt='The first floor dining room', cta=('Reserve a table', 'reserve/index.html')),
+      dict(l='3', k='Third floor', name='Food and Art Gallery', sign='Food &amp; Art Gallery', t='Plates and walls, in conversation. A floor for food that is also art.', chip='Opening soon', soon=True, media='video', src='media/floor-gallery', alt='The roots and mountains mural at So[Pour]', cta=('See the plates', '#gallery')),
       dict(l='T', k='Rooftop', name='Terrace Dining', sign='Terrace Dining', t='Dinner under the Srinagar sky. The last floor, and the highest.', chip='Opening soon', soon=True, media='img', src='img/floor-terrace.webp', alt='Evening light over Srinagar', cta=('Hear first, join Letters', '#letters')),
     ]
     plates = ''.join(
@@ -20,7 +20,8 @@ def build_home(write, notes=None):
 
     def fmedia(f):
         if f['media'] == 'video':
-            m = f'<video muted loop playsinline preload="none" poster="{f["src"]}.jpg" data-src="{f["src"]}.mp4" aria-label="{f["alt"]}"></video>'
+            night = f' data-night="{f["night"]}.mp4" data-poster-night="{f["night"]}.jpg" data-poster-day="{f["src"]}.jpg"' if f.get('night') else ''
+            m = f'<video muted loop playsinline preload="none" poster="{f["src"]}.jpg" data-src="{f["src"]}.mp4"{night} aria-label="{f["alt"]}"></video>'
         else:
             m = f'<img src="{f["src"]}" alt="{f["alt"]}" loading="lazy">'
         tag = '<span class="soon-tag">[ Opening soon ]</span>' if f['soon'] else ''

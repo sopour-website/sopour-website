@@ -232,13 +232,29 @@
     const tw = document.getElementById('tw');
     const plates = [...sec.querySelectorAll('.plate')];
     const panels = [...sec.querySelectorAll('.fp')];
+    // each floor can have a night clip: pick the one that matches the mode, and swap on change
+    const isNight = () => document.documentElement.getAttribute('data-mode') === 'night';
+    const fsrc = v => (isNight() && v.dataset.night) ? v.dataset.night : v.dataset.src;
+    function syncFloorMode() {
+      panels.forEach(p => { const v = p.querySelector('video'); if (!v || !v.dataset.night) return;
+        v.poster = isNight() ? v.dataset.posterNight : v.dataset.posterDay;
+        if (!v.getAttribute('src')) return;
+        const want = fsrc(v);
+        if (v.getAttribute('src') === want) return;
+        const playing = !v.paused;
+        v.src = want;
+        if (playing && !reduce) v.play().catch(() => {});
+      });
+    }
+    syncFloorMode();
+    SP.onMode(syncFloorMode);
     const ticks = [...sec.querySelectorAll('.asc-prog i')];
     const n = panels.length;
     let cur = -1, st = null;
 
     function vids(i) {
       panels.forEach((p, j) => { const v = p.querySelector('video'); if (!v) return;
-        if (j === i) { if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause(); });
+        if (j === i) { if (!v.src) v.src = fsrc(v); if (!reduce) v.play().catch(() => {}); } else v.pause(); });
     }
     // phones: swipe the floors, the sign follows
     const track = document.getElementById('panels');
@@ -251,7 +267,7 @@
         if (i !== cur) { cur = i; plates.forEach((p, j) => p.classList.toggle('on', j === i)); ticks.forEach((t, j) => t.classList.toggle('on', j <= i)); }
         tw.style.setProperty('--ry', (-22 + (f / (n - 1)) * 44).toFixed(2) + 'deg');
         panels.forEach((p, j) => { const v = p.querySelector('video'); if (!v) return;
-          if (Math.abs(f - j) < 0.6 && onScreen) { if (!v.src) v.src = v.dataset.src; if (v.paused && !reduce) v.play().catch(() => {}); }
+          if (Math.abs(f - j) < 0.6 && onScreen) { if (!v.src) v.src = fsrc(v); if (v.paused && !reduce) v.play().catch(() => {}); }
           else if (!v.paused) v.pause(); });
       };
       let onScreen = false;
@@ -297,7 +313,7 @@
           const i = clamp(Math.round(cv), 0, n - 1);
           if (i !== cur) { cur = i; plates.forEach((p, j) => p.classList.toggle('on', j === i)); ticks.forEach((t, j) => t.classList.toggle('on', j <= i)); }
           panels.forEach((p, j) => { const v = p.querySelector('video'); if (!v) return;
-            if (Math.abs(cv - j) < 1.4) { if (!v.src) v.src = v.dataset.src; if (Math.abs(cv - j) < 1 && v.paused && !reduce) v.play().catch(() => {}); }
+            if (Math.abs(cv - j) < 1.4) { if (!v.src) v.src = fsrc(v); if (Math.abs(cv - j) < 1 && v.paused && !reduce) v.play().catch(() => {}); }
             else if (!v.paused) v.pause(); });
           tw.style.setProperty('--ry', (-26 + (cv / (n - 1)) * 52).toFixed(2) + 'deg');
         }
