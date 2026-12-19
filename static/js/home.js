@@ -105,41 +105,14 @@
     ScrollTrigger.create({ trigger: el, start: 'bottom 50%', onEnter: () => last.style.color = 'var(--hi)', onLeaveBack: () => last.style.color = '' });
   }
 
-  /* ---------- between the brackets ---------- */
+  /* ---------- then & now: a slow drift on both pictures as they pass ---------- */
   function btb() {
     const box = document.getElementById('btb');
-    const b = box.querySelector('.b'), div = box.querySelector('.div'), knob = box.querySelector('.knob');
-    let target = 50, pos = 50, active = false, dragging = false, idle = true;
-    const set = p => { b.style.clipPath = `inset(0 0 0 ${p}%)`; div.style.left = p + '%'; knob.style.left = p + '%'; };
-    const fromEvent = e => { const r = box.getBoundingClientRect(); return clamp(((e.clientX - r.left) / r.width) * 100, 4, 96); };
-    box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || dragging) { idle = false; target = fromEvent(e); } });
-    box.addEventListener('pointerdown', e => { dragging = true; idle = false; target = fromEvent(e); });
-    window.addEventListener('pointerup', () => { dragging = false; });
-    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') idle = true; });
-    const t0 = performance.now();
-    (function loop(t) {
-      if (active) { if (idle) target = 50 + Math.sin((t - t0) / 1600) * 15; pos += (target - pos) * 0.09; set(pos.toFixed(2)); }
-      requestAnimationFrame(loop);
-    })(t0);
-    new IntersectionObserver(en => {
-      active = en[0].isIntersecting;
-      box.querySelectorAll('video').forEach(v => { if (active) { if (!v.getAttribute('src')) v.src = pick(v); if (!reduce) v.play().catch(() => {}); } else v.pause(); });
-    }, { rootMargin: '150px 0px' }).observe(box);
-    // the "now" side has a day and a night version: follow the site's mode
-    const night = () => document.documentElement.getAttribute('data-mode') === 'night';
-    function pick(v) {
-      const mob = matchMedia('(max-width: 860px)').matches, n = night() && v.dataset.night;
-      if (mob && v.dataset.port) return n ? v.dataset.portNight : v.dataset.port;
-      return n ? v.dataset.night : v.dataset.src;
-    }
-    function syncMode() {
-      if (!b.dataset.night) return;
-      b.poster = night() ? b.dataset.posterNight : b.dataset.posterDay;
-      if (!b.getAttribute('src')) return;
-      const want = pick(b); if (b.getAttribute('src') === want) return;
-      const playing = !b.paused; b.src = want; if (playing && !reduce) b.play().catch(() => {});
-    }
-    syncMode(); SP.onMode(syncMode);
+    if (!box || !motion || typeof gsap === 'undefined') return;
+    box.querySelectorAll('.tn-p img').forEach((img, i) => {
+      gsap.fromTo(img, { scale: 1.08, yPercent: -2 }, { scale: 1.0, yPercent: 2, ease: 'none',
+        scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
   }
 
   /* ---------- the pour: smoothed scroll scrub ---------- */
