@@ -1,15 +1,26 @@
 """Builds the So[Pour] site into dist/ from build/ templates, content/ and static/.
 Run locally with: python3 build/build.py   (Netlify runs the same command on every save.)"""
-import os, shutil, sys
+import os, shutil, sys, re, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, STATIC, DIST, SETTINGS, contacts
 from seo import page_schema
 from partials import head, nav, foot, scripts, logo
 from read_pages import load_notes, build_notes, list_html
 
+_hashes = {}
+def _bust(m):
+    # media/<name>.<ext> gets ?v=<content hash>, so a replaced video or poster is fetched fresh, never from an old cache
+    rel = m.group(2)
+    if rel not in _hashes:
+        fp = os.path.join(STATIC, rel)
+        _hashes[rel] = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8] if os.path.exists(fp) else ''
+    h = _hashes[rel]
+    return m.group(1) + rel + ('?v=' + h if h else '')
+
 def write(path, html):
     full = os.path.join(DIST, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    html = re.sub(r'((?:\.\./)*)(media/[A-Za-z0-9_.\-]+\.(?:mp4|jpg|webp|png))(?![?\w])', _bust, html)
     with open(full, 'w', encoding='utf-8') as f:
         f.write(contacts(html))
 

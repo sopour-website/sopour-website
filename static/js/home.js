@@ -195,6 +195,7 @@
     const beatsBox = sec.querySelector('.held-beats');
     let G = null;
     const AR = 11.17 / 62.24;  // the logo bracket's width to height
+    const HOLD = 1.4;          // extra scroll, in screens, held on the final line
     function layout() {
       const mob = innerWidth < 860;
       const mw = media.offsetWidth, mh = media.offsetHeight;
@@ -210,7 +211,7 @@
       const g = G.gStart + (G.gEnd - G.gStart) * p;
       L.style.transform = `translate(${(-g - G.W).toFixed(1)}px, -50%)`;
       R.style.transform = `translate(${g.toFixed(1)}px, -50%)`;
-      const f = p * (n - 1);
+      const f = Math.min(n - 1, p * (n - 1 + HOLD));   // the last line and its video stay on screen for a while before the page moves on
       beats.forEach((el, i) => { const d = Math.abs(f - i); const o = clamp(1 - d * 1.8, 0, 1);
         el.style.opacity = o; el.style.transform = `translateY(${(i - f) * 40}px)`; el.style.pointerEvents = o > 0.5 ? 'auto' : 'none'; });
       ticks.forEach((t, i) => t.classList.toggle('on', Math.round(f) >= i));
@@ -223,7 +224,7 @@
     addEventListener('resize', () => { layout(); render(lastP); });
     if (!motion || typeof ScrollTrigger === 'undefined') { sec.classList.add('static'); return; }
     render(0);
-    ScrollTrigger.create({ trigger: sec, pin: pin, start: 'top top', end: () => '+=' + innerHeight * (n - 0.4) * (innerWidth < 860 ? 0.62 : 1), scrub: true, onUpdate: s => { lastP = s.progress; render(s.progress); } });
+    ScrollTrigger.create({ trigger: sec, pin: pin, start: 'top top', end: () => '+=' + innerHeight * (n - 0.4 + HOLD) * (innerWidth < 860 ? 0.62 : 1), scrub: true, onUpdate: s => { lastP = s.progress; render(s.progress); } });
   }
 
   /* ---------- ascending: the lollipop tower ---------- */
