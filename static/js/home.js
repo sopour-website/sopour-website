@@ -217,7 +217,7 @@
       const mm = clamp((f - (n - 2)) / 1, 0, 1);
       media.style.opacity = mm; media.style.transform = `translate(-50%,-50%) scale(${(0.9 + 0.1 * mm).toFixed(3)})`;
       beats[n - 1].classList.toggle('on-media', mm > 0.5);
-      if (mm > 0.05) { if (!vid.src) vid.src = vid.dataset.src; if (vid.paused && !reduce) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
+      if (mm > 0.05) { if (!vid.src) vid.src = (innerWidth <= 860 && vid.dataset.sq) ? vid.dataset.sq : vid.dataset.src; if (vid.paused && !reduce) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
     };
     let lastP = 0;
     addEventListener('resize', () => { layout(); render(lastP); });
@@ -318,7 +318,9 @@
           tw.style.setProperty('--ry', (-26 + (cv / (n - 1)) * 52).toFixed(2) + 'deg');
         }
         panels.forEach(p => { p.classList.add('on'); p.style.visibility = 'hidden'; p.style.opacity = 0; });
-        st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + innerHeight * n * 0.9, pin: '.asc-pin', anticipatePin: 1,
+        // on short screens the stage can be taller than the window: hold it only once its bottom (the whole sign) is in view
+        const pinEl = sec.querySelector('.asc-pin');
+        st = ScrollTrigger.create({ trigger: sec, start: () => 'top+=' + Math.max(0, pinEl.offsetHeight - innerHeight) + ' top', end: () => '+=' + innerHeight * n * 0.9, pin: pinEl, anticipatePin: 1, invalidateOnRefresh: true,
           onUpdate: s => { tgt = toC(s.progress); } });
         new IntersectionObserver(en => { on = en[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(sec);
         c = 0; frame(0);
