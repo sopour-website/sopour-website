@@ -46,7 +46,7 @@ def place():
         'address': ADDRESS, 'hasMap': MAP,
         'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
                                        'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                                       'opens': '09:00', 'closes': '23:00'}],
+                                       'opens': '10:00', 'closes': '21:30'}],
         'acceptsReservations': True,
         'servesCuisine': ['Bakery', 'Coffee'],
         'sameAs': [IG], 'parentOrganization': {'@id': SITE + '#newlight'},

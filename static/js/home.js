@@ -123,9 +123,23 @@
     })(t0);
     new IntersectionObserver(en => {
       active = en[0].isIntersecting;
-      const mob = matchMedia('(max-width: 860px)').matches;
-      box.querySelectorAll('video').forEach(v => { if (active) { if (!v.src) v.src = (mob && v.dataset.port) ? v.dataset.port : v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause(); });
+      box.querySelectorAll('video').forEach(v => { if (active) { if (!v.getAttribute('src')) v.src = pick(v); if (!reduce) v.play().catch(() => {}); } else v.pause(); });
     }, { rootMargin: '150px 0px' }).observe(box);
+    // the "now" side has a day and a night version: follow the site's mode
+    const night = () => document.documentElement.getAttribute('data-mode') === 'night';
+    function pick(v) {
+      const mob = matchMedia('(max-width: 860px)').matches, n = night() && v.dataset.night;
+      if (mob && v.dataset.port) return n ? v.dataset.portNight : v.dataset.port;
+      return n ? v.dataset.night : v.dataset.src;
+    }
+    function syncMode() {
+      if (!b.dataset.night) return;
+      b.poster = night() ? b.dataset.posterNight : b.dataset.posterDay;
+      if (!b.getAttribute('src')) return;
+      const want = pick(b); if (b.getAttribute('src') === want) return;
+      const playing = !b.paused; b.src = want; if (playing && !reduce) b.play().catch(() => {});
+    }
+    syncMode(); SP.onMode(syncMode);
   }
 
   /* ---------- the pour: smoothed scroll scrub ---------- */
@@ -450,10 +464,11 @@
   /* ---------- visit: live status ---------- */
   function status() {
     const el = document.getElementById('status');
-    const h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }).format(new Date());
-    const open = h >= 9 && h < 23;
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const m = (+p.hour) * 60 + (+p.minute);
+    const open = m >= 600 && m < 1290;   // winter hours: 10 am to 9:30 pm
     el.classList.toggle('closed', !open);
-    el.querySelector('span').textContent = open ? 'Open now, until 11 pm' : 'Closed now, opens at 9 am';
+    el.querySelector('span').textContent = open ? 'Open now, until 9:30 pm' : 'Closed now, opens at 10 am';
   }
 
   const run = () => {

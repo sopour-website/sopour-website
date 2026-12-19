@@ -1,4 +1,4 @@
-/* So[Pour] reservation request: 7-day window, 1 to 50 guests, 9 am to 10 pm seatings */
+/* So[Pour] reservation request: 7-day window, 1 to 50 guests, 10 am to 8:30 pm seatings (winter hours) */
 {
   const TZ = 'Asia/Kolkata';
   const WA = '919320831772';
@@ -21,7 +21,7 @@
   $('r-today').textContent = 'Up to 7 days ahead';
 
   const slotLabel = m => { const h = Math.floor(m / 60), mm = m % 60; const h12 = ((h + 11) % 12) + 1; return `${h12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
-  const groups = [['Morning', 540, 690], ['Afternoon', 720, 990], ['Evening', 1020, 1320]];
+  const groups = [['Morning', 600, 690], ['Afternoon', 720, 990], ['Evening', 1020, 1230]];
   function renderSlots(dayIndex) {
     const prev = form.querySelector('input[name=slot]:checked');
     const keep = prev ? prev.value : null;

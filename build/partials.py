@@ -83,7 +83,7 @@ def nav(root, home=False):
       <button type="button" data-set-mode="day" aria-pressed="false"><span>Day</span></button>
       <button type="button" data-set-mode="night" aria-pressed="false"><span>Night</span></button>
     </div>
-    <span>Every day, 9 am to 11 pm</span>
+    <span>Every day, 10 am to 9:30 pm</span>
     <a href="https://instagram.com/sopour.in">@sopour.in</a>
   </div>
 </div>
@@ -109,7 +109,7 @@ def foot(root, home=False):
     </div>
     <div>
       <span class="k">Hours</span>
-      <p>Every day<br>9 am to 11 pm</p>
+      <p>Every day<br>10 am to 9:30 pm</p>
       <a href="{root}reserve/index.html">Reserve a table</a>
     </div>
     <div>

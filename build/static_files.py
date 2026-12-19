@@ -41,7 +41,7 @@ def build_static(write, cfg, notes=()):
 > A traditional bakery, espresso bar and casual dining house in Srinagar, Kashmir, by NewLight, a name that began in Sopore in 1947 (the New Light Hotel & Restaurant, bakers and confectioners).
 
 - Address: Al Farooq Chowk, near Jawahar Nagar, Srinagar, Jammu and Kashmir 190008, India
-- Hours: every day, 9 am to 11 pm
+- Hours: every day, 10 am to 9:30 pm (winter hours)
 - Reservations: https://sopour.in/reserve/ (up to 7 days ahead, 1 to 50 guests), call +91 91039 74744, WhatsApp +91 93208 31772
 - Email: socials@sopour.in
 - Instagram: https://www.instagram.com/sopour.in/

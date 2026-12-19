@@ -67,7 +67,7 @@ reserve = head(R, 'Reserve a table | So[Pour] Srinagar', RD, path='reserve/', sc
           <div class="days" id="r-days" role="radiogroup" aria-label="Date"></div>
         </div>
         <div class="step">
-          <h2>Time <small>Last seating 10 pm</small></h2>
+          <h2>Time <small>Last seating 8:30 pm</small></h2>
           <div id="r-slots"></div>
           <p class="fld"><span class="err" id="e-time"></span></p>
         </div>
