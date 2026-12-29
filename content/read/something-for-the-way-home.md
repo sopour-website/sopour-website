@@ -1,6 +1,6 @@
 ---
 title: Something for the way home
-date: 2026-12-29
+date: 2027-01-25
 author: Yasir Lone
 summary: A loaf, a few patties and a paper bag at dusk. A short note on stopping at a bakery in Srinagar on the way home, and what it does to the arrival.
 cover: /img/uploads/dsc09612.webp
