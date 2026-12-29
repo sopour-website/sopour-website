@@ -2,9 +2,7 @@
 title: Why we say so little
 date: 2027-01-22
 author: Yasir Lone
-summary: |-
-  Our captions are often just the name of a dish and a full stop. Yasir
-  on why So[Pour] prefers to let the plate do the talking.
+summary: Our captions are often just the name of a dish and a full stop. Yasir on why So[Pour] prefers to let the plate do the talking.
 cover: /img/uploads/img_0845.webp
 cover_alt: ''
 draft: false
