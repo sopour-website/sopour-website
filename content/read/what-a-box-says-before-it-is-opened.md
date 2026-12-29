@@ -2,9 +2,7 @@
 title: What a box says before it is opened
 date: 2027-01-11
 author: Yasir Lone
-summary: |-
-  Nobody visits with empty hands, and nobody admits the box is a
-  gift. A short note on bakery boxes, visitors and saying “it’s nothing”.
+summary: Nobody visits with empty hands, and nobody admits the box is a gift. A short note on bakery boxes, visitors and saying “it’s nothing”.
 cover: /img/uploads/the-read-03-website-cover.webp
 cover_alt: ''
 draft: false
