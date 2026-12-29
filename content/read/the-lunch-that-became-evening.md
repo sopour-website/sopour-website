@@ -2,9 +2,7 @@
 title: The lunch that became evening
 date: 2027-01-18
 author: Yasir Lone
-summary: |-
-  Nobody plans a long lunch. A short note on shared plates, slow
-  afternoons, and the table under the mountain wall at So[Pour] in Srinagar.
+summary: Nobody plans a long lunch. A short note on shared plates, slow afternoons, and the table under the mountain wall at So[Pour] in Srinagar.
 cover: /img/uploads/dsc09312.webp
 cover_alt: ''
 draft: false
