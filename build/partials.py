@@ -7,7 +7,13 @@ def logo(cls='', label='So[Pour] by NewLight'):
 
 CFG = SETTINGS
 
+def _ogv(image):
+    import hashlib
+    try: return image + '?v=' + hashlib.md5(open(_os.path.join(BUILD, '..', 'static', image), 'rb').read()).hexdigest()[:8]
+    except OSError: return image
+
 def head(root, title, desc, extra='', path=None, schema='', image='img/og.jpg', noindex=False, article=False):
+    ogimg = _ogv(image)
     url = 'https://sopour.in/' + (path or '')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     canon = '' if (noindex or path is None) else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
@@ -27,12 +33,12 @@ def head(root, title, desc, extra='', path=None, schema='', image='img/og.jpg', 
 <meta property="og:site_name" content="So[Pour] by NewLight">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://sopour.in/{image}">
+<meta property="og:image" content="https://sopour.in/{ogimg}">
 {'<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">' + chr(10) if image == 'img/og.jpg' else ''}<meta property="og:image:alt" content="So[Pour] by NewLight, Srinagar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="https://sopour.in/{image}">
+<meta name="twitter:image" content="https://sopour.in/{ogimg}">
 <link rel="icon" href="{root}img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
