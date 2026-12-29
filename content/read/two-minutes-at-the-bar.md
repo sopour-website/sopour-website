@@ -2,9 +2,7 @@
 title: Two minutes at the bar
 date: 2027-01-15
 author: Yasir Lone
-summary: |-
-  A coffee takes about two minutes to make. A short note on what
-  there is to see at the espresso bar if you leave the phone alone.
+summary: A coffee takes about two minutes to make. A short note on what there is to see at the espresso bar if you leave the phone alone.
 cover: /img/uploads/the-read-04-website-cover.webp
 cover_alt: ''
 draft: false
