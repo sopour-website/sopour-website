@@ -1,5 +1,5 @@
 ---
-title: What a box says before it is opened.
+title: What a box says before it is opened
 date: 2027-01-11
 author: Yasir Lone
 summary: |-
