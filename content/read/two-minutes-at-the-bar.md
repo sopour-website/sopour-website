@@ -1,5 +1,5 @@
 ---
-title: Two minutes at the bar.
+title: Two minutes at the bar
 date: 2027-01-15
 author: Yasir Lone
 summary: |-
