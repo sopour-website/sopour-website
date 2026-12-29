@@ -1,6 +1,6 @@
 ---
 title: The space between two marks
-date: 2026-12-29
+date: 2027-01-04
 author: Yasir Lone
 summary: What the two brackets in the name So[Pour] mean, and the kind of hour they are there to hold.
 cover: /img/uploads/dsc09233.webp
