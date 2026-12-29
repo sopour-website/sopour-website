@@ -1,5 +1,5 @@
 ---
-title: The lunch that became evening.
+title: The lunch that became evening
 date: 2027-01-18
 author: Yasir Lone
 summary: |-
