@@ -2,9 +2,7 @@
 title: The last cookie in the tin
 date: 2027-01-08
 author: Yasir Lone
-summary: |-
-  Every home has a quiet rule about the last cookie in the tin. A short
-  note on butter almond cookies, sharing, and paying attention sooner.
+summary: Every home has a quiet rule about the last cookie in the tin. A short note on butter almond cookies, sharing, and paying attention sooner.
 cover: /img/uploads/dsc09161.webp
 cover_alt: ''
 draft: false
