@@ -1,5 +1,5 @@
 ---
-title: The last cookie in the tin.
+title: The last cookie in the tin
 date: 2027-01-08
 author: Yasir Lone
 summary: |-
